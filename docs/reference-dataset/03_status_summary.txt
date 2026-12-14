@@ -1,0 +1,20 @@
+NEXSERVE — TEST DATASET STATUS
+
+Verified current database total: 190 rows.
+
+4 departments
+53 students
+15 staff
+41 tickets
+25 ticket-history records
+19 comments
+10 notifications
+8 feedback records
+10 SLA records
+5 escalation records
+
+Test-data phase: completed for handoff.
+Next phase: realistic/non-test data expansion toward approximately 1,000 total rows.
+
+The SQL in this package is a record of the population work and should not be blindly rerun
+against the already-populated database.

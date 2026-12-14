@@ -1,0 +1,31 @@
+/* NexServe theme tokens. Consumed as CSS variables so components can read
+   `var(--bg)` etc. without caring which theme is active. Tailwind utility
+   classes (bg-surface, text-ink-900, ...) are used for static tokens;
+   these variables cover the handful that flip between light and dark. */
+
+:root {
+  --bg: #fbfaf7;
+  --bg-muted: #f1efe9;
+  --surface-card: #ffffff;
+  --border: #ebeae6;
+  --text-primary: #101a33;
+  --text-secondary: #5b5a54;
+  --text-muted: #8b8a82;
+  --sidebar-bg: #101a33;
+  --sidebar-text: #c7cfe0;
+  --sidebar-text-active: #ffffff;
+}
+
+.dark {
+  --bg: #0b1220;
+  --bg-muted: #101a33;
+  --surface-card: #182544;
+  --border: #233257;
+  --text-primary: #f6f6f4;
+  --text-secondary: #c7cfe0;
+  --text-muted: #8b8a82;
+  --sidebar-bg: #0b1220;
+  --sidebar-text: #8b96b3;
+  --sidebar-text-active: #ffffff;
+}
+

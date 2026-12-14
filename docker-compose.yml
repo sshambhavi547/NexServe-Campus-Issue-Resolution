@@ -1,0 +1,48 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: nexserve-db
+    environment:
+      POSTGRES_DB: nexserve
+      POSTGRES_USER: nexserve
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-nexserve}
+    ports:
+      - "5432:5432"
+    volumes:
+      - nexserve-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nexserve -d nexserve"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+    container_name: nexserve-api
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/nexserve
+      DB_USERNAME: nexserve
+      DB_PASSWORD: ${DB_PASSWORD:-nexserve}
+      JWT_SECRET: ${JWT_SECRET:-MY/wM+ppTSmNb/Ivit3ZfHV66B5RFWP9SESw7mo7TiY+3DTSN1gdgrHh8lgy3GFS}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://localhost:3000}
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: /api
+        VITE_WS_URL: /ws
+    container_name: nexserve-web
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+
+volumes:
+  nexserve-db-data:
